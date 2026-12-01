@@ -1,31 +1,22 @@
 {
   "name": "parent",
   "version": "0.0.0",
-  "main": "packages/widget/src/index.ts",
   "private": true,
   "workspaces": [
     "packages/*",
     "examples/*"
   ],
   "scripts": {
-    "dev": "yarn dev:widget & yarn dev:vite",
-    "dev:widget": "yarn workspace ens-widgets run dev",
-    "dev:vite": "yarn workspace vite-example run dev",
-    "dev:next": "yarn workspace next-example run dev",
-    "clean": "yarn workspaces run clean && rm -rf node_modules",
-    "build": "yarn workspace ens-widgets run build && yarn workspace vite-example run build",
-    "build:widget": "yarn workspace ens-widgets run build && cp README.md packages/widget/README.md",
-    "prepublish": "rm -rf packages/widget/dist && yarn build:widget && cd packages/widget && yarn pack --filename widget.tgz && mkdir temp && tar -xf widget.tgz -C temp && cd temp/package && ls -R && cd ../../ && rm widget.tgz && rm -rf temp"
+    "dev": "bun run --filter ens-widgets dev & bun run --filter vite-example dev",
+    "dev:widget": "bun run --filter ens-widgets dev",
+    "dev:vite": "bun run --filter vite-example dev",
+    "dev:next": "bun run --filter next-example dev",
+    "build": "bun run build:widget && bun run --filter vite-example build",
+    "build:widget": "bun run --filter ens-widgets build && cp README.md packages/widget/README.md",
+    "typecheck": "bun run --filter '*' typecheck",
+    "format": "prettier --write ."
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^24.0.0",
-    "@rollup/plugin-node-resolve": "^15.0.1",
-    "@rollup/plugin-terser": "^0.3.0",
-    "ethers": "^5.7.2",
-    "prettier": "^2.8.2",
-    "rollup": "^3.9.1",
-    "rollup-plugin-peer-deps-external": "^2.2.4",
-    "rollup-plugin-typescript2": "^0.34.1",
-    "wagmi": "^0.10.10"
+    "prettier": "^3.6.2"
   }
 }

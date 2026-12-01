@@ -1,20 +1,16 @@
-import { getDefaultWallets } from '@rainbow-me/rainbowkit'
-import { configureChains, createClient, WagmiConfig } from 'wagmi'
-import { mainnet, goerli } from 'wagmi/chains'
-import { publicProvider } from 'wagmi/providers/public'
+import { getDefaultConfig } from '@rainbow-me/rainbowkit'
+import { http } from 'wagmi'
+import { mainnet, sepolia } from 'wagmi/chains'
 
-export const { chains, provider } = configureChains(
-  [goerli, mainnet],
-  [publicProvider()]
-)
-
-const { connectors } = getDefaultWallets({
-  appName: 'Web3 Starter',
-  chains,
-})
-
-export const wagmiClient = createClient({
-  autoConnect: true,
-  connectors,
-  provider,
+export const config = getDefaultConfig({
+  appName: 'ENS Widgets',
+  // Get one at https://cloud.reown.com. Browser wallets work without it.
+  projectId: import.meta.env.VITE_WALLETCONNECT_PROJECT_ID ?? 'ens-widgets',
+  chains: [mainnet, sepolia],
+  // Batch JSON-RPC requests and contract reads to cut down on round trips
+  transports: {
+    [mainnet.id]: http(undefined, { batch: true }),
+    [sepolia.id]: http(undefined, { batch: true }),
+  },
+  batch: { multicall: true },
 })

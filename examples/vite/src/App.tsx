@@ -1,32 +1,35 @@
 import { ConnectButton, useConnectModal } from '@rainbow-me/rainbowkit'
-import { RegistrationWidget } from 'ens-widgets'
+import { RegistrationWidget, type Theme, type WidgetStatus } from 'ens-widgets'
 import { useState } from 'react'
 
 import './App.css'
 
-type WidgetStatus = 'idle' | 'active' | 'error' | 'success'
-
-export default function Home() {
+export default function App() {
   const { openConnectModal } = useConnectModal()
   const [status, setStatus] = useState<WidgetStatus>('idle')
-
-  const handleStatusUpdate = (newStatus: WidgetStatus) => {
-    setStatus(newStatus)
-  }
+  const [theme, setTheme] = useState<Theme>('light')
 
   return (
-    <main>
-      <div />
-
+    <main data-theme={theme}>
       <div className="wrapper">
-        <ConnectButton showBalance={false} />
+        <div className="toolbar">
+          <ConnectButton showBalance={false} />
+          <select
+            value={theme}
+            onChange={(e) => setTheme(e.target.value as Theme)}
+          >
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+          </select>
+        </div>
 
         <p>status: {status}</p>
 
         <RegistrationWidget
           connectAction={openConnectModal}
-          onStatusUpdate={handleStatusUpdate}
-          trackingCode="demo.eth"
+          onStatusUpdate={setStatus}
+          theme={theme}
         />
       </div>
 

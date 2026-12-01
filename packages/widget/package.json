@@ -1,43 +1,56 @@
 {
   "name": "ens-widgets",
-  "version": "0.0.11",
+  "version": "0.1.0",
   "description": "React components for interacting with the Ethereum Name Service",
   "author": "Greg Skriloff",
-  "scripts": {
-    "dev": "rollup -w -c",
-    "build": "rollup -c",
-    "clean": "rm -rf dist && rm -rf node_modules && rm -rf README.md"
-  },
+  "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gskril/ens-widget.git",
+    "url": "git+https://github.com/gskril/ens-widgets.git",
     "directory": "packages/widget"
   },
-  "module": "dist/index.js",
-  "exports": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
     "dist"
   ],
-  "license": "ISC",
-  "devDependencies": {
-    "@types/react": "^18.0.26",
-    "@types/styled-components": "^5.1.26",
-    "tslib": "^2.4.1",
-    "typescript": "^4.9.4"
+  "scripts": {
+    "dev": "tsc -p tsconfig.build.json && vite build --watch",
+    "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run build"
   },
   "peerDependencies": {
-    "ethers": "^5.7.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "wagmi": "^0.10.10"
+    "@tanstack/react-query": ">=5",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "viem": "^2.30.0",
+    "wagmi": "^2.15.0 || ^3.0.0"
   },
   "dependencies": {
-    "@adraffy/ens-normalize": "^1.8.6",
-    "@ensdomains/thorin": "^0.6.39",
-    "react-transition-state": "^2.0.2",
-    "react-use-measure": "^2.1.1",
-    "styled-components": "^5.3.6"
+    "zyzz": "^0.0.46"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.90.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "^5.9.0",
+    "viem": "^2.40.0",
+    "vite": "^8.0.0",
+    "wagmi": "^2.19.0"
   }
 }
