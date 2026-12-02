@@ -128,10 +128,14 @@ export function useRegistration(
   const [state, setState] = useState<RegistrationState>(initialState)
 
   const [savedParams, setSavedParams] = useState<RegistrationParams>()
+  // The registration restored from a previous visit, which is the only one
+  // that offers Reset
+  const [restoredId, setRestoredId] = useState<string>()
   useEffect(() => {
-    setSavedParams(
+    const saved =
       owner && chainId ? loadOpenRegistration(owner, chainId) : undefined
-    )
+    setSavedParams(saved)
+    setRestoredId(saved && registrationId(saved))
   }, [owner, chainId])
   const params = savedParams ?? formParams
   const paramsId = params && registrationId(params)
@@ -538,12 +542,16 @@ export function useRegistration(
     primarySkipped.current = false
     unsaved.current = undefined
     if (params) persist(params, undefined)
+    setRestoredId(undefined)
     setState(initialState)
   }, [params, persist])
 
-  // Only while nothing waits on the wallet: on an error, or during the wait
-  // (when only the commitment watcher is running)
+  // Only for a registration restored from a previous visit, and only while
+  // nothing waits on the wallet: on an error, or during the wait (when only
+  // the commitment watcher is running)
   const canReset =
+    !!paramsId &&
+    paramsId === restoredId &&
     state.phase !== 'idle' &&
     state.phase !== 'done' &&
     !state.txStatus &&
