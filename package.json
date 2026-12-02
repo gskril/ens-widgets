@@ -10,7 +10,6 @@
     "dev": "bun run --filter ens-widgets dev & bun run --filter vite-example dev",
     "dev:widget": "bun run --filter ens-widgets dev",
     "dev:vite": "bun run --filter vite-example dev",
-    "dev:next": "bun run --filter next-example dev",
     "build": "bun run build:widget && bun run --filter vite-example build",
     "build:widget": "bun run --filter ens-widgets build && cp README.md packages/widget/README.md",
     "typecheck": "bun run --filter '*' typecheck",

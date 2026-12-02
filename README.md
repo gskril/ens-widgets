@@ -94,7 +94,7 @@ Build the widget once, then start the code bundler for the widget and the exampl
 
 ```bash
 bun run build:widget
-bun run dev # or dev:next for the Next.js example (after dev:widget)
+bun run dev
 ```
 
 Any changes to [packages/widget](packages/widget) or [examples/vite](examples/vite) will auto-reload the page.
