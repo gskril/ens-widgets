@@ -20,7 +20,7 @@ import 'ens-widgets/styles.css'
 
 ## Name Registration Widget
 
-![ens-widget](https://user-images.githubusercontent.com/35093316/212418070-f595cb64-260b-4069-b191-5e2553b8cd6a.jpg)
+![The registration widget in light and dark themes](.github/screenshot.png)
 
 The widget assumes your app is already wrapped in [`<WagmiProvider>`](https://wagmi.sh/react/api/WagmiProvider) and a [`<QueryClientProvider>`](https://tanstack.com/query/latest/docs/framework/react/reference/QueryClientProvider), with Ethereum mainnet and/or Sepolia in your wagmi config. It works with wagmi v2 and v3.
 
