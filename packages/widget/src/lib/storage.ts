@@ -14,6 +14,8 @@ export type Draft = {
   hashes?: Partial<Record<StepCall['step'], Hash>>
   /** EIP-5792 batch id, while the final batch is in flight */
   registerBatchId?: string
+  /** Whether the wallet batched when this was committed, kept for the whole registration */
+  batched?: boolean
 }
 
 /** Only one registration is saved at a time */

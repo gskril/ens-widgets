@@ -14,6 +14,9 @@
  *   upgrade). The widget must never call wallet_sendCalls; if it does, the
  *   call is rejected and recorded in `window.__e2e.violations`.
  *
+ * - capabilitiesDelay=ms: wallet_getCapabilities fails for this long after
+ *   page load, like a wallet that's still reconnecting.
+ *
  * Every wallet request is logged to `window.__e2e.log`.
  */
 import 'ens-widgets/styles.css'
@@ -45,6 +48,7 @@ const rpc = query.get('rpc') ?? 'http://127.0.0.1:8545'
 const account = query.get('account') as Address
 const mode = (query.get('wallet') ?? 'eoa') as '7702' | 'eoa'
 const theme = (query.get('theme') ?? 'light') as Theme
+const capabilitiesDelay = Number(query.get('capabilitiesDelay') ?? 0)
 
 type Entry = {
   method: string
@@ -86,6 +90,11 @@ async function handle(method: string, params: any[] = []): Promise<unknown> {
     case 'wallet_switchEthereumChain':
       return null
     case 'wallet_getCapabilities':
+      if (performance.now() < capabilitiesDelay) {
+        throw Object.assign(new Error('Wallet is reconnecting'), {
+          code: 4100,
+        })
+      }
       return {
         [chainIdHex]: {
           atomic: { status: mode === '7702' ? 'supported' : 'ready' },

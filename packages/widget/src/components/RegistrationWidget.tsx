@@ -153,7 +153,12 @@ export function RegistrationWidget({
     skipPrimaryName,
     reset,
     canReset,
-  } = useRegistration(formParams, { owner: address, chainId: readChainId })
+  } = useRegistration(formParams, {
+    // Not while reconnecting: the wallet can't answer yet, e.g. whether it
+    // batches
+    owner: isConnected ? address : undefined,
+    chainId: readChainId,
+  })
 
   // Fill the form from a loaded registration, so it's there after a reset
   const loadedId =

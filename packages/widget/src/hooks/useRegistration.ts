@@ -205,7 +205,7 @@ export function useRegistration(
         : draft?.commitHash
           ? 'commit'
           : 'idle',
-      batched: !!draft?.registerBatchId || undefined,
+      batched: draft?.batched || !!draft?.registerBatchId || undefined,
       resumable: isOpen(draft) || undefined,
       hashes: {
         ...draft?.hashes,
@@ -379,7 +379,11 @@ export function useRegistration(
         return
       }
 
-      const batched = await supportsAtomicBatch(config, registration.chainId)
+      // Decided once per registration, so a reload can't switch flows halfway
+      const batched =
+        draft.batched ??
+        (await supportsAtomicBatch(config, registration.chainId))
+      draft.batched = batched
       update({ batched })
 
       if (!draft.commitHash) {
@@ -481,7 +485,9 @@ export function useRegistration(
       const { setup, register: calls } = await plan()
       const all = [...setup, ...calls]
 
-      if (await supportsAtomicBatch(config, params.chainId)) {
+      const batched =
+        draft.batched ?? (await supportsAtomicBatch(config, params.chainId))
+      if (batched) {
         update({ batched: true, txStatus: 'sign' })
         const { id } = await sendCalls(config, {
           chainId: params.chainId,
