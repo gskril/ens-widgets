@@ -36,9 +36,10 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - run: bun run typecheck
-
+      # The example typechecks against the built widget
       - run: bun run build:widget
+
+      - run: bun run typecheck
 
       - name: Publish to npm
         working-directory: packages/widget
