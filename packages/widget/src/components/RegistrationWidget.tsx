@@ -341,19 +341,14 @@ export function RegistrationWidget({
             Connect wallet
           </Button>
         ) : wrongChain ? (
-          <Button type="submit" tone="secondary" loading={isSwitching}>
-            Switch to {CHAIN_NAMES[readChainId]}
+          <Button type="submit" tone="secondary" disabled={isSwitching}>
+            {isSwitching
+              ? 'Check your wallet'
+              : `Switch to ${CHAIN_NAMES[readChainId]}`}
           </Button>
         ) : (
-          <Button
-            type="submit"
-            disabled={!ready}
-            loading={
-              state.checking ||
-              (!!name.label && (name.isLoading || name.isPriceLoading))
-            }
-          >
-            {state.checking ? 'Checking' : 'Register'}
+          <Button type="submit" disabled={!ready}>
+            {state.checking ? 'Checking…' : 'Register'}
           </Button>
         )}
       </form>

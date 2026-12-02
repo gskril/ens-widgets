@@ -161,17 +161,29 @@ function Action({
     return <Button onClick={onRetry}>Try again</Button>
   }
 
-  if (state.phase === 'wait') {
-    if (state.ready)
-      return <Button onClick={onRegister}>Register {name}</Button>
-    return <Button disabled>Waiting…</Button>
+  if (state.phase === 'wait' && state.ready) {
+    return <Button onClick={onRegister}>Register {name}</Button>
   }
 
+  // Progress shows in the step list, so the button just says what's happening
   return (
-    <Button loading>
-      {state.txStatus === 'sign' ? 'Confirm in wallet' : 'Processing'}
+    <Button disabled>
+      {state.txStatus === 'sign' ? (
+        'Confirm in your wallet'
+      ) : state.txStatus === 'confirm' ? (
+        'Confirming…'
+      ) : state.phase === 'wait' ? (
+        <WaitLabel readyAt={state.readyAt} />
+      ) : (
+        'Preparing…'
+      )}
     </Button>
   )
+}
+
+function WaitLabel({ readyAt }: { readyAt?: number }) {
+  const seconds = useSecondsLeft(readyAt)
+  return <>{seconds ? `Waiting ${seconds}s` : 'Waiting…'}</>
 }
 
 function Detail({ label, children }: { label: string; children: ReactNode }) {
@@ -210,19 +222,26 @@ function StepIcon({
   return <span {...styles.icon()}>{index}</span>
 }
 
-function Countdown({ readyAt, ready }: { readyAt?: number; ready?: boolean }) {
+/** Whole seconds until `readyAt`, ticking; undefined when unknown or past */
+function useSecondsLeft(readyAt: number | undefined, ready?: boolean) {
   const [now, setNow] = useState(Date.now())
 
   useEffect(() => {
-    if (ready) return
+    if (ready || !readyAt) return
     const interval = setInterval(() => setNow(Date.now()), 250)
     return () => clearInterval(interval)
-  }, [ready])
+  }, [ready, readyAt])
 
+  if (!readyAt) return undefined
+  const seconds = Math.ceil((readyAt - now) / 1000)
+  return seconds > 0 ? seconds : undefined
+}
+
+function Countdown({ readyAt, ready }: { readyAt?: number; ready?: boolean }) {
+  const seconds = useSecondsLeft(readyAt, ready)
   if (ready) return <>Ready</>
   if (!readyAt) return <>Checking…</>
-  const seconds = Math.max(0, Math.ceil((readyAt - now) / 1000))
-  return <>{seconds > 0 ? `${seconds}s` : 'Almost…'}</>
+  return <>{seconds ? `${seconds}s` : 'Almost…'}</>
 }
 
 function TxLink({

@@ -66,7 +66,6 @@ export function useName({
     isLoading: availability.isLoading,
     isError: availability.isError || price.isError,
     price: price.data,
-    isPriceLoading: price.isLoading,
     /** The price shown is for the previous duration or token */
     isPriceStale: price.isPlaceholderData,
   }

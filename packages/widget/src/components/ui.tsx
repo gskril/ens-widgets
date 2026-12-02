@@ -16,26 +16,12 @@ type Tone = 'primary' | 'secondary' | 'danger'
 
 export function Button({
   tone = 'primary',
-  loading,
-  disabled,
-  children,
   ...props
 }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'style'> & {
   tone?: Tone
-  loading?: boolean
 }) {
   return (
-    <button
-      type="button"
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      data-tone={tone}
-      {...props}
-      {...styles.button()}
-    >
-      {loading && <Spinner />}
-      {children}
-    </button>
+    <button type="button" data-tone={tone} {...props} {...styles.button()} />
   )
 }
 
@@ -144,7 +130,7 @@ namespace styles {
     '&[data-tone="primary"]:hover:not(:disabled)': {
       backgroundColor: 'accentHover',
     },
-    '&[data-tone="primary"]:disabled:not([aria-busy])': {
+    '&[data-tone="primary"]:disabled': {
       backgroundColor: 'border',
       color: 'textTertiary',
     },
