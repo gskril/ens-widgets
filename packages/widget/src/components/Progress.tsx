@@ -83,23 +83,20 @@ export function Progress({
               <span {...styles.stepTitle()}>{step.title(symbol)}</span>
               <span {...styles.stepMeta()}>
                 {status === 'skipped' && SKIPPED_LABELS[step.id]}
+                {/* The button shows what's happening; steps add only the
+                    countdown while setup runs, and links to transactions */}
                 {step.id === 'wait' &&
-                  (status === 'active' ||
-                    (status === 'pending' && state.readyAt)) && (
+                  status === 'pending' &&
+                  state.readyAt && (
                     <Countdown readyAt={state.readyAt} ready={state.ready} />
                   )}
                 {status === 'active' &&
-                  state.txStatus === 'sign' &&
-                  'Confirm in wallet'}
-                {status === 'active' &&
                   state.txStatus === 'confirm' &&
-                  (hash ? (
+                  hash && (
                     <TxLink chainId={params.chainId} hash={hash}>
-                      Confirming…
+                      View
                     </TxLink>
-                  ) : (
-                    'Confirming…'
-                  ))}
+                  )}
                 {status === 'done' && hash && (
                   <TxLink chainId={params.chainId} hash={hash}>
                     View
@@ -237,10 +234,9 @@ function useSecondsLeft(readyAt: number | undefined, ready?: boolean) {
   return seconds > 0 ? seconds : undefined
 }
 
-function Countdown({ readyAt, ready }: { readyAt?: number; ready?: boolean }) {
+function Countdown({ readyAt, ready }: { readyAt: number; ready?: boolean }) {
   const seconds = useSecondsLeft(readyAt, ready)
   if (ready) return <>Ready</>
-  if (!readyAt) return <>Checking…</>
   return <>{seconds ? `${seconds}s` : 'Almost…'}</>
 }
 
