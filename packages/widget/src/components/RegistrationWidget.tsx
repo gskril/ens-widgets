@@ -262,6 +262,7 @@ export function RegistrationWidget({
       !!params &&
       name.isAvailable === true &&
       !!name.price &&
+      !name.isPriceStale &&
       !name.isTyping &&
       !state.checking
 
@@ -347,7 +348,10 @@ export function RegistrationWidget({
           <Button
             type="submit"
             disabled={!ready}
-            loading={state.checking || (!!name.label && name.isLoading)}
+            loading={
+              state.checking ||
+              (!!name.label && (name.isLoading || name.isPriceLoading))
+            }
           >
             {state.checking ? 'Checking' : 'Register'}
           </Button>
