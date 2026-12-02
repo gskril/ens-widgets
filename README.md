@@ -63,14 +63,19 @@ Each transaction sets its own gas limit and fee from the simulation (gas used + 
 
 Progress is saved in `localStorage` once the commit is sent. If the page is reloaded, the registration reopens and continues on its own when the same account connects, and a Reset button clears it.
 
-### RPC batching
+### RPC
 
-The widget batches its own contract reads with Multicall3. To batch everything else too, enable batching in your wagmi config:
+The widget has no RPC of its own: it reads and sends through your app's wagmi config. Its own contract reads are batched with Multicall3. To batch everything else too, enable batching on your transports. The examples use [PublicNode](https://publicnode.com):
 
 ```ts
 createConfig({
   // ...
-  transports: { [mainnet.id]: http(rpcUrl, { batch: true }) },
+  transports: {
+    [mainnet.id]: http('https://ethereum-rpc.publicnode.com', { batch: true }),
+    [sepolia.id]: http('https://ethereum-sepolia-rpc.publicnode.com', {
+      batch: true,
+    }),
+  },
   batch: { multicall: true },
 })
 ```

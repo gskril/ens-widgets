@@ -9,8 +9,10 @@ export const config = getDefaultConfig({
   chains: [mainnet, sepolia],
   // Batch JSON-RPC requests and contract reads to cut down on round trips
   transports: {
-    [mainnet.id]: http(undefined, { batch: true }),
-    [sepolia.id]: http(undefined, { batch: true }),
+    [mainnet.id]: http('https://ethereum-rpc.publicnode.com', { batch: true }),
+    [sepolia.id]: http('https://ethereum-sepolia-rpc.publicnode.com', {
+      batch: true,
+    }),
   },
   batch: { multicall: true },
   ssr: true,
