@@ -1,4 +1,8 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+} from 'react'
 import { keyframes } from 'zyzz/web'
 
 import { style } from '../zyzz.config'
@@ -23,6 +27,16 @@ export function Button({
   return (
     <button type="button" data-tone={tone} {...props} {...styles.button()} />
   )
+}
+
+/** A link that looks like a Button, for actions that navigate */
+export function ButtonLink({
+  tone = 'primary',
+  ...props
+}: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'> & {
+  tone?: Tone
+}) {
+  return <a data-tone={tone} {...props} {...styles.button()} />
 }
 
 export function Logo({ size = 22 }: { size?: number }) {
@@ -112,6 +126,7 @@ namespace styles {
     lineHeight: 1,
     letterSpacing: '-0.01em',
     whiteSpace: 'nowrap',
+    textDecoration: 'none',
     cursor: 'pointer',
     transitionProperty: 'transform, background-color, opacity',
     transitionDuration: '150ms',

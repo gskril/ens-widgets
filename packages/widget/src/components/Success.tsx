@@ -2,7 +2,7 @@ import type { Address } from 'viem'
 
 import type { SupportedChainId } from '../lib/contracts'
 import { style } from '../zyzz.config'
-import { Button, CheckIcon, shared } from './ui'
+import { Button, ButtonLink, CheckIcon, shared } from './ui'
 
 export function Success({
   name,
@@ -33,12 +33,14 @@ export function Success({
         </p>
       </div>
       <div {...(onReset ? shared.actions() : shared.stack())}>
-        <Button
+        <ButtonLink
           tone="secondary"
-          onClick={() => window.open(appUrl, '_blank', 'noopener')}
+          href={appUrl}
+          target="_blank"
+          rel="noreferrer"
         >
           View name
-        </Button>
+        </ButtonLink>
         {onReset && <Button onClick={onReset}>Register another</Button>}
       </div>
     </div>
