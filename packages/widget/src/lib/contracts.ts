@@ -18,12 +18,12 @@ export const ENS_CONTRACTS = {
     dai: '0x6B175474E89094C44Da98b954EedeAC495271d0F',
   },
   11155111: {
-    ethRegistrar: '0xf633e7FC17e2bbE0D0965D18ec1821dcB754a3d3',
-    verifiableFactory: '0xDa70306C98E97eCe36F997a21368e53298572991',
-    permissionedResolverImpl: '0x115eb53F0c60696633855F90b138178Fb40b2b2C',
+    ethRegistrar: '0xCb652D346b20CddECcae9083Bcf4B3A0a7999E4c',
+    verifiableFactory: '0x85dd30ad2F0aB38a1e30512Ca086F2b64c37Ec2e',
+    permissionedResolverImpl: '0x2D686e0a740E7bAE291e2eBb342f0222a1cCFE9c',
     reverseRegistrar: '0xA0a1AbcDAe1a2a4A2EF8e9113Ff0e02DD81DC0C6',
-    usdc: '0x240b0316Df57887DBBE58b586508b19e633a14aa',
-    dai: '0xF6faC8A58a0BE13b9197f27C41B73162Fe32572b',
+    usdc: '0xF1ec463D35890E30A0cC58250DB3D10Da59966D6',
+    dai: '0x2a1Bbd2b307672E848De4b3de9360B0E3407155e',
   },
 } as const satisfies Record<number, Record<string, Address>>
 
