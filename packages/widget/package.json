@@ -38,9 +38,6 @@
     "viem": "^2.30.0",
     "wagmi": "^2.15.0 || ^3.0.0"
   },
-  "dependencies": {
-    "zyzz": "^0.0.46"
-  },
   "devDependencies": {
     "@tanstack/react-query": "^5.90.0",
     "@types/react": "^19.2.0",
@@ -51,6 +48,7 @@
     "typescript": "^5.9.0",
     "viem": "^2.40.0",
     "vite": "^8.0.0",
-    "wagmi": "^2.19.0"
+    "wagmi": "^2.19.0",
+    "zyzz": "^0.0.46"
   }
 }
