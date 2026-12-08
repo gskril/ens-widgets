@@ -1,4 +1,3 @@
-import '@rainbow-me/rainbowkit/styles.css'
 import 'ens-widgets/styles.css'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
