@@ -1,14 +1,8 @@
-import {
-  ConnectButton,
-  RainbowKitProvider,
-  darkTheme,
-  lightTheme,
-  useConnectModal,
-} from '@rainbow-me/rainbowkit'
 import { RegistrationWidget, type Theme, type WidgetStatus } from 'ens-widgets'
 import { type ReactNode, useEffect, useState } from 'react'
 
 import './App.css'
+import { ConnectButton } from './ConnectButton'
 
 const THEMES: { value: Theme; label: string; icon: ReactNode }[] = [
   { value: 'light', label: 'Light', icon: <SunIcon /> },
@@ -16,44 +10,15 @@ const THEMES: { value: Theme; label: string; icon: ReactNode }[] = [
   { value: 'system', label: 'System', icon: <MonitorIcon /> },
 ]
 
-const rainbowKitThemes = {
-  light: lightTheme({ accentColor: '#0080bc' }),
-  dark: darkTheme({ accentColor: '#3d9fe0' }),
-}
-
 export default function App() {
   const [theme, setTheme] = useState<Theme>(
     () => (localStorage.getItem('demo-theme') as Theme | null) ?? 'system'
   )
 
-  useEffect(() => localStorage.setItem('demo-theme', theme), [theme])
-
-  return (
-    <RainbowKitProvider
-      modalSize="compact"
-      theme={
-        theme === 'system'
-          ? {
-              lightMode: rainbowKitThemes.light,
-              darkMode: rainbowKitThemes.dark,
-            }
-          : rainbowKitThemes[theme]
-      }
-    >
-      <Demo theme={theme} setTheme={setTheme} />
-    </RainbowKitProvider>
-  )
-}
-
-function Demo({
-  theme,
-  setTheme,
-}: {
-  theme: Theme
-  setTheme: (theme: Theme) => void
-}) {
-  const { openConnectModal } = useConnectModal()
+  const [walletModalOpen, setWalletModalOpen] = useState(false)
   const [status, setStatus] = useState<WidgetStatus>('idle')
+
+  useEffect(() => localStorage.setItem('demo-theme', theme), [theme])
 
   return (
     <main data-theme={theme}>
@@ -72,12 +37,15 @@ function Demo({
             </button>
           ))}
         </div>
-        <ConnectButton showBalance={false} />
+        <ConnectButton
+          open={walletModalOpen}
+          onOpenChange={setWalletModalOpen}
+        />
       </header>
 
       <section>
         <RegistrationWidget
-          connectAction={openConnectModal}
+          connectAction={() => setWalletModalOpen(true)}
           onStatusUpdate={setStatus}
           theme={theme}
         />

@@ -37,8 +37,9 @@ import {
   WagmiProvider,
   createConfig,
   http,
-  useAccount,
   useConnect,
+  useConnection,
+  useConnectors,
   useDisconnect,
 } from 'wagmi'
 import { injected } from 'wagmi/connectors'
@@ -189,9 +190,10 @@ const config = createConfig({
 const queryClient = new QueryClient()
 
 function App() {
-  const { connect, connectors } = useConnect()
-  const { disconnect } = useDisconnect()
-  const { address } = useAccount()
+  const { mutate: connect } = useConnect()
+  const connectors = useConnectors()
+  const { mutate: disconnect } = useDisconnect()
+  const { address } = useConnection()
   const [status, setStatus] = useState<WidgetStatus>('idle')
 
   return (

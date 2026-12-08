@@ -147,3 +147,194 @@ footer a {
 footer a:hover {
   color: var(--accent);
 }
+
+.connect-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.connect-button.account {
+  padding-left: 0.375rem;
+  border-color: var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.connect-button.account:not(:has(img)) {
+  padding-left: 1rem;
+}
+
+.connect-button img {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.connect-button.wrong-network {
+  background-color: #e5484d;
+}
+
+.modal {
+  width: min(22rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.modal-content header h2 {
+  font-size: 1.0625rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-content header button {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--bg);
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  list-style: none;
+}
+
+.wallet-list button,
+.account-actions button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wallet-list button:hover:not(:disabled),
+.account-actions button:hover {
+  background-color: var(--accent-light);
+}
+
+.wallet-list button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.wallet-list button[aria-busy='true'] {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.wallet-list img,
+.wallet-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+}
+
+.wallet-icon {
+  display: grid;
+  place-items: center;
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  margin-left: auto;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 999px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.modal-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.modal-error {
+  font-size: 0.875rem;
+  color: #e5484d;
+}
+
+.chain-switch {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.chain-switch button {
+  flex: 1;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chain-switch button[aria-checked='true'] {
+  background-color: var(--accent-light);
+  color: var(--accent);
+}
+
+.account-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.account-actions button {
+  justify-content: center;
+}

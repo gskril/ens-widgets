@@ -10,13 +10,14 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@rainbow-me/rainbowkit": "^2.2.11",
+    "@base-org/account": "^2.6.0",
     "@tanstack/react-query": "^5.90.0",
+    "@walletconnect/ethereum-provider": "^2.26.1",
     "ens-widgets": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "viem": "^2.40.0",
-    "wagmi": "^2.19.0"
+    "viem": "^2.58.10",
+    "wagmi": "^3.7.12"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
