@@ -4,10 +4,7 @@ import { zyzz } from 'zyzz/vite'
 
 import pkg from './package.json' with { type: 'json' }
 
-const external = [
-  ...Object.keys(pkg.peerDependencies),
-  ...Object.keys(pkg.dependencies),
-]
+const external = Object.keys(pkg.peerDependencies)
 
 export default defineConfig({
   plugins: [zyzz({ include: ['src/**'] }), react()],
