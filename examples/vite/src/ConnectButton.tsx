@@ -10,7 +10,7 @@ import {
   useEnsName,
   useSwitchChain,
 } from 'wagmi'
-import { mainnet } from 'wagmi/chains'
+import { mainnet, sepolia } from 'wagmi/chains'
 
 /**
  * A minimal connect button and modal. Any wallet UI works with the widget:
@@ -23,11 +23,14 @@ export function ConnectButton({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
-  const { address, chain } = useConnection()
-  const { data: ensName } = useEnsName({ address, chainId: mainnet.id })
+  const { address, chain, chainId } = useConnection()
+  // ENS names live on mainnet, or on Sepolia for wallets on Sepolia. Any
+  // other chain falls back to mainnet.
+  const ensChainId = chainId === sepolia.id ? sepolia.id : mainnet.id
+  const { data: ensName } = useEnsName({ address, chainId: ensChainId })
   const { data: ensAvatar } = useEnsAvatar({
     name: ensName ?? undefined,
-    chainId: mainnet.id,
+    chainId: ensChainId,
   })
 
   if (!address) {
