@@ -17,5 +17,8 @@
   },
   "devDependencies": {
     "prettier": "^3.6.2"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
   }
 }
