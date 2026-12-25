@@ -87,15 +87,9 @@ export type RegistrationParams = {
   setPrimaryName: boolean
 }
 
-export type Registration = {
-  chainId: SupportedChainId
-  label: string
-  owner: Address
-  years: number
-  token: PaymentToken
+export type Registration = Omit<RegistrationParams, 'setPrimaryName'> & {
   secret: Hex
   resolver: Address
-  referrer: Hex
 }
 
 /** Same as the registrar's `makeCommitment`, computed locally. */
@@ -242,7 +236,7 @@ export async function planRegistration(
         })
       : undefined
   if (!ethRecord || !isAddressEqual(ethRecord, r.owner)) {
-    const deployed = !!code && code !== '0x'
+    const deployed = !!code
     setup.push({ step: 'resolver', ...getResolverCall({ ...r, deployed }) })
   }
 
