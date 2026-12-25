@@ -474,7 +474,7 @@ export function useRegistration(
   ])
 
   /** Registers: one batch if the wallet supports it, otherwise call by call */
-  const register = useCallback(async () => {
+  const register = async () => {
     if (!params || running.current !== null) return
     const run = ++runs.current
     running.current = run
@@ -512,37 +512,28 @@ export function useRegistration(
     } finally {
       if (running.current === run) running.current = null
     }
-  }, [
-    config,
-    finishRegisterBatch,
-    getContext,
-    params,
-    persist,
-    plan,
-    sendStep,
-    update,
-  ])
+  }
 
   /** Continues without the primary name after setting it failed */
-  const skipPrimaryName = useCallback(() => {
+  const skipPrimaryName = () => {
     primarySkipped.current = true
     skip({ primary: true })
     return start()
-  }, [skip, start])
+  }
 
-  const retry = useCallback(() => {
+  const retry = () => {
     if (state.phase === 'register' || (state.phase === 'wait' && state.ready)) {
       return register()
     }
     return start()
-  }, [register, start, state.phase, state.ready])
+  }
 
   useEffect(() => {
     if (state.resumable) void start()
   }, [state.resumable, start])
 
   /** Clears the saved registration and returns to the form */
-  const reset = useCallback(() => {
+  const reset = () => {
     watcher.current++
     running.current = null
     primarySkipped.current = false
@@ -550,7 +541,7 @@ export function useRegistration(
     if (params) persist(params, undefined)
     setRestoredId(undefined)
     setState(initialState)
-  }, [params, persist])
+  }
 
   // Only for a registration restored from a previous visit, and only while
   // nothing waits on the wallet: on an error, or during the wait (when only
