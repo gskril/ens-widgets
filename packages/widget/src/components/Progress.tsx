@@ -90,18 +90,13 @@ export function Progress({
                   state.readyAt && (
                     <Countdown readyAt={state.readyAt} ready={state.ready} />
                   )}
-                {status === 'active' &&
-                  state.txStatus === 'confirm' &&
-                  hash && (
+                {hash &&
+                  (status === 'done' ||
+                    (status === 'active' && state.txStatus === 'confirm')) && (
                     <TxLink chainId={params.chainId} hash={hash}>
                       View
                     </TxLink>
                   )}
-                {status === 'done' && hash && (
-                  <TxLink chainId={params.chainId} hash={hash}>
-                    View
-                  </TxLink>
-                )}
               </span>
             </li>
           )

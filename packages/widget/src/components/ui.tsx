@@ -16,7 +16,7 @@ export function Spinner() {
   return <span aria-hidden {...styles.spinner()} />
 }
 
-type Tone = 'primary' | 'secondary' | 'danger'
+type Tone = 'primary' | 'secondary'
 
 export function Button({
   tone = 'primary',
@@ -156,10 +156,6 @@ namespace styles {
     },
     '&[data-tone="secondary"]:hover:not(:disabled)': {
       backgroundColor: 'accentLightHover',
-    },
-    '&[data-tone="danger"]': {
-      backgroundColor: 'errorLight',
-      color: 'text',
     },
   })
 

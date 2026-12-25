@@ -21,7 +21,6 @@ export default defineConfig({
     rolldownOptions: {
       // Leave peer deps (and their subpaths, like `viem/actions`) to the app
       external: (id) =>
-        id === 'react/jsx-runtime' ||
         external.some((dep) => id === dep || id.startsWith(`${dep}/`)),
       // Hooks only run on the client, so React Server Components (like the
       // Next.js App Router) need this to render the widget

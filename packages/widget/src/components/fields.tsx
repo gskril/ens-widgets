@@ -41,11 +41,7 @@ export function NameInput({
 
   return (
     <Field label="Name" htmlFor={id}>
-      <div
-        data-invalid={invalid ? '' : undefined}
-        data-valid={settled && name.isAvailable ? '' : undefined}
-        {...styles.inputWrapper()}
-      >
+      <div data-invalid={invalid ? '' : undefined} {...styles.inputWrapper()}>
         <input
           id={id}
           value={value}
