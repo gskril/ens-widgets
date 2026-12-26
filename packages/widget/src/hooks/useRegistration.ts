@@ -7,7 +7,6 @@ import {
   sendCalls,
   sendTransaction,
   waitForCallsStatus,
-  waitForTransactionReceipt,
 } from 'wagmi/actions'
 
 import {
@@ -170,7 +169,7 @@ export function useRegistration(
     if (mounted.current) setState((prev) => ({ ...prev, ...next }))
   }, [])
 
-  const setHash = useCallback((step: StepId, hash: Hash) => {
+  const setHash = useCallback((step: StepId, hash: Hash | undefined) => {
     if (mounted.current) {
       setState((prev) => ({
         ...prev,
@@ -252,6 +251,45 @@ export function useRegistration(
     })
   }, [getContext])
 
+  /**
+   * Waits for a sent transaction. Forgets its saved hash only if it reverted,
+   * so a retry sends it again. After any other error it may still go through,
+   * so a retry waits for the same hash.
+   */
+  const confirmTx = useCallback(
+    async (step: StepCall['step'], hash: Hash) => {
+      const p = params!
+      const client = getPublicClient(config, { chainId: p.chainId })
+      if (!client) throw new Error('This network is not configured in wagmi')
+      // Not wagmi's action: it throws for a reverted receipt, with an error
+      // that can't be told apart from a failed request
+      const receipt = await client.waitForTransactionReceipt({
+        hash,
+        timeout: 0,
+      })
+      if (receipt.status === 'success') return
+
+      if (receipt.status === 'reverted') {
+        setHash(step, undefined)
+        const draft = loadDraft(p)
+        if (step === 'commit') {
+          // Also in memory, which is all there is without storage
+          if (unsaved.current?.id === registrationId(p)) {
+            unsaved.current.draft.commitHash = undefined
+          }
+          if (draft) persist(p, { ...draft, commitHash: undefined })
+        } else if (draft) {
+          persist(p, {
+            ...draft,
+            hashes: { ...draft.hashes, [step]: undefined },
+          })
+        }
+      }
+      throw new Error(`The ${STEP_LABELS[step]} transaction failed`)
+    },
+    [config, params, persist, setHash]
+  )
+
   /** Sends one call and waits for it, showing progress on `phase` */
   const sendStep = useCallback(
     async (call: StepCall, phase: StepId, gas: TxGas) => {
@@ -269,15 +307,9 @@ export function useRegistration(
         persist(p, { ...draft, hashes: { ...draft.hashes, [call.step]: hash } })
       }
       update({ txStatus: 'confirm' })
-      const receipt = await waitForTransactionReceipt(config, {
-        hash,
-        chainId: p.chainId,
-      })
-      if (receipt.status !== 'success') {
-        throw new Error(`The ${STEP_LABELS[call.step]} transaction failed`)
-      }
+      await confirmTx(call.step, hash)
     },
-    [config, params, persist, setHash, update]
+    [config, confirmTx, params, persist, setHash, update]
   )
 
   const finishRegisterBatch = useCallback(
@@ -411,14 +443,7 @@ export function useRegistration(
 
       setHash('commit', draft.commitHash)
       update({ phase: 'commit', txStatus: 'confirm' })
-      const receipt = await waitForTransactionReceipt(config, {
-        hash: draft.commitHash,
-        chainId: params.chainId,
-      })
-      if (receipt.status !== 'success') {
-        persist(params, { ...draft, commitHash: undefined })
-        throw new Error('The commit transaction failed')
-      }
+      await confirmTx('commit', draft.commitHash)
 
       // Setup sent before a reload may still be pending: wait for it rather
       // than sending it again
@@ -426,10 +451,7 @@ export function useRegistration(
         const hash = draft.hashes?.[step]
         if (!hash) continue
         update({ phase: step, txStatus: 'confirm' })
-        await waitForTransactionReceipt(config, {
-          hash,
-          chainId: params.chainId,
-        })
+        await confirmTx(step, hash)
       }
 
       // The wait counts down from here, while the setup is sent
@@ -461,6 +483,7 @@ export function useRegistration(
     }
   }, [
     config,
+    confirmTx,
     finishRegisterBatch,
     getContext,
     params,
